@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2d5a27">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Arapça - Türkçe Sözlük</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-wrapper" id="authWrapper">
+        <div class="auth-container" id="loginContainer">
+            <h2 class="auth-title">Giriş Yap</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">E-posta</label>
+                    <input type="email" id="loginEmail" required placeholder="ornek@mail.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Şifre</label>
+                    <input type="password" id="loginPassword" required placeholder="Şifreniz">
+                </div>
+                <button type="submit" class="btn-primary auth-btn">Giriş Yap</button>
+                <div class="auth-switch">Hesabınız yok mu? <a href="#" id="showRegisterLink">Kayıt Ol</a></div>
+            </form>
+        </div>
+
+        <div class="auth-container" id="registerContainer" hidden>
+            <h2 class="auth-title">Kayıt Ol</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername">Kullanıcı Adı</label>
+                    <input type="text" id="regUsername" required placeholder="arapcakurdu">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">E-posta</label>
+                    <input type="email" id="regEmail" required placeholder="ornek@mail.com">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Şifre</label>
+                    <input type="password" id="regPassword" required placeholder="Şifreniz">
+                </div>
+                <button type="submit" class="btn-primary auth-btn">Kayıt Ol</button>
+                <div class="auth-switch">Zaten üye misiniz? <a href="#" id="showLoginLink">Giriş Yap</a></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container" id="appContent" hidden>
+        <header>
+            <div class="auth-header-info" id="authHeaderInfo" hidden>
+                <span id="welcomeMessage" class="welcome-text"></span>
+                <a href="#" id="logoutBtn" class="link-add link-logout">Çıkış Yap</a>
+            </div>
+            <div class="header-top">
+                <h1 dir="rtl">قاموس عربي - تركي</h1>
+            </div>
+            <p class="subtitle">Arapça - Türkçe Sözlük</p>
+            <div class="header-links">
+                <a href="#addSection" class="link-add">+ Kelime Ekle</a>
+                <a href="#letterListSection" class="link-add">Harf Listesi</a>
+            </div>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Arapça veya Türkçe kelime ara..." autocomplete="off" dir="rtl">
+                <button type="button" id="searchBtn" aria-label="Ara">🔍</button>
+            </div>
+            <div class="arabic-keyboard" id="arabicKeyboard" dir="rtl">
+                <div class="keyboard-row">
+                    <button type="button" class="key" data-char="١">١</button>
+                    <button type="button" class="key" data-char="٢">٢</button>
+                    <button type="button" class="key" data-char="٣">٣</button>
+                    <button type="button" class="key" data-char="٤">٤</button>
+                    <button type="button" class="key" data-char="٥">٥</button>
+                    <button type="button" class="key" data-char="٦">٦</button>
+                    <button type="button" class="key" data-char="٧">٧</button>
+                    <button type="button" class="key" data-char="٨">٨</button>
+                    <button type="button" class="key" data-char="٩">٩</button>
+                    <button type="button" class="key" data-char="٠">٠</button>
+                    <button type="button" class="key key-special" data-action="backspace">⌫</button>
+                </div>
+                <div class="keyboard-row keyboard-row-harakat">
+                    <button type="button" class="key key-harakat" data-char="َ" title="Fatha">َ</button>
+                    <button type="button" class="key key-harakat" data-char="ُ" title="Damma">ُ</button>
+                    <button type="button" class="key key-harakat" data-char="ِ" title="Kasra">ِ</button>
+                    <button type="button" class="key key-harakat" data-char="ْ" title="Sukun">ْ</button>
+                    <button type="button" class="key key-harakat" data-char="ّ" title="Şedde">ّ</button>
+                    <button type="button" class="key key-harakat" data-char="ً" title="Fathatan">ً</button>
+                    <button type="button" class="key key-harakat" data-char="ٌ" title="Dammatan">ٌ</button>
+                    <button type="button" class="key key-harakat" data-char="ٍ" title="Kasratan">ٍ</button>
+                    <button type="button" class="key key-harakat" data-char="ٓ" title="Uzatma (Maddah)">ٓ</button>
+                    <button type="button" class="key key-harakat" data-char="ـ" title="Çekme (Tatweel)">ـ</button>
+                </div>
+                <div class="keyboard-row">
+                    <button type="button" class="key" data-char="ض">ض</button>
+                    <button type="button" class="key" data-char="ص">ص</button>
+                    <button type="button" class="key" data-char="ث">ث</button>
+                    <button type="button" class="key" data-char="ق">ق</button>
+                    <button type="button" class="key" data-char="ف">ف</button>
+                    <button type="button" class="key" data-char="غ">غ</button>
+                    <button type="button" class="key" data-char="ع">ع</button>
+                    <button type="button" class="key" data-char="ه">ه</button>
+                    <button type="button" class="key" data-char="خ">خ</button>
+                    <button type="button" class="key" data-char="ح">ح</button>
+                    <button type="button" class="key" data-char="ج">ج</button>
+                    <button type="button" class="key" data-char="د">د</button>
+                </div>
+                <div class="keyboard-row">
+                    <button type="button" class="key" data-char="ش">ش</button>
+                    <button type="button" class="key" data-char="س">س</button>
+                    <button type="button" class="key" data-char="ي">ي</button>
+                    <button type="button" class="key" data-char="ب">ب</button>
+                    <button type="button" class="key" data-char="ل">ل</button>
+                    <button type="button" class="key" data-char="ا">ا</button>
+                    <button type="button" class="key" data-char="أ">أ</button>
+                    <button type="button" class="key" data-char="ت">ت</button>
+                    <button type="button" class="key" data-char="ن">ن</button>
+                    <button type="button" class="key" data-char="م">م</button>
+                    <button type="button" class="key" data-char="ك">ك</button>
+                    <button type="button" class="key" data-char="ط">ط</button>
+                </div>
+                <div class="keyboard-row">
+                    <button type="button" class="key" data-char="ئ">ئ</button>
+                    <button type="button" class="key" data-char="ء">ء</button>
+                    <button type="button" class="key" data-char="ؤ">ؤ</button>
+                    <button type="button" class="key" data-char="ر">ر</button>
+                    <button type="button" class="key" data-char="ى">ى</button>
+                    <button type="button" class="key" data-char="ة">ة</button>
+                    <button type="button" class="key" data-char="و">و</button>
+                    <button type="button" class="key" data-char="ز">ز</button>
+                    <button type="button" class="key" data-char="ظ">ظ</button>
+                    <button type="button" class="key" data-char="ذ">ذ</button>
+                    <button type="button" class="key key-symbols-toggle" data-action="toggle-symbols" title="Sayılar ve semboller">123&#</button>
+                    <button type="button" class="key" data-char=" ">␣</button>
+                </div>
+                <div class="keyboard-symbols-panel" hidden>
+                    <div class="keyboard-row">
+                        <button type="button" class="key key-sym" data-char="1">1</button>
+                        <button type="button" class="key key-sym" data-char="2">2</button>
+                        <button type="button" class="key key-sym" data-char="3">3</button>
+                        <button type="button" class="key key-sym" data-char="4">4</button>
+                        <button type="button" class="key key-sym" data-char="5">5</button>
+                        <button type="button" class="key key-sym" data-char="6">6</button>
+                        <button type="button" class="key key-sym" data-char="7">7</button>
+                        <button type="button" class="key key-sym" data-char="8">8</button>
+                        <button type="button" class="key key-sym" data-char="9">9</button>
+                        <button type="button" class="key key-sym" data-char="0">0</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button type="button" class="key key-sym" data-char=".">.</button>
+                        <button type="button" class="key key-sym" data-char=",">,</button>
+                        <button type="button" class="key key-sym" data-char=";">;</button>
+                        <button type="button" class="key key-sym" data-char=":">:</button>
+                        <button type="button" class="key key-sym" data-char="!">!</button>
+                        <button type="button" class="key key-sym" data-char="?">?</button>
+                        <button type="button" class="key key-sym" data-char='"'>"</button>
+                        <button type="button" class="key key-sym" data-char="'">'</button>
+                        <button type="button" class="key key-sym" data-char="(">(</button>
+                        <button type="button" class="key key-sym" data-char=")">)</button>
+                        <button type="button" class="key key-sym" data-char="-">-</button>
+                        <button type="button" class="key key-sym" data-char="_">_</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button type="button" class="key key-sym" data-char="<">&lt;</button>
+                        <button type="button" class="key key-sym" data-char=">">&gt;</button>
+                        <button type="button" class="key key-sym" data-char="%">%</button>
+                        <button type="button" class="key key-sym" data-char="&">&amp;</button>
+                        <button type="button" class="key key-sym" data-char="∞">∞</button>
+                        <button type="button" class="key key-sym" data-char="+">+</button>
+                        <button type="button" class="key key-sym" data-char="−">−</button>
+                        <button type="button" class="key key-sym" data-char="×">×</button>
+                        <button type="button" class="key key-sym" data-char="÷">÷</button>
+                        <button type="button" class="key key-sym" data-char="=">=</button>
+                        <button type="button" class="key key-sym" data-char="±">±</button>
+                    </div>
+                    <div class="keyboard-row">
+                        <button type="button" class="key key-sym" data-char="[">[</button>
+                        <button type="button" class="key key-sym" data-char="]">]</button>
+                        <button type="button" class="key key-sym" data-char="{">{</button>
+                        <button type="button" class="key key-sym" data-char="}">}</button>
+                        <button type="button" class="key key-sym" data-char="@">@</button>
+                        <button type="button" class="key key-sym" data-char="#">#</button>
+                        <button type="button" class="key key-sym" data-char="$">$</button>
+                        <button type="button" class="key key-sym" data-char="*">*</button>
+                        <button type="button" class="key key-sym" data-char='\'>\</button>
+                        <button type="button" class="key key-sym" data-char="/">/</button>
+                        <button type="button" class="key key-symbols-close" data-action="toggle-symbols">✕ Kapat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <div id="entryDetailPanel" class="entry-detail-panel" hidden>
+                <div class="entry-detail-header">
+                    <span class="entry-detail-title">Kelime detayı</span>
+                    <div class="entry-detail-actions">
+                        <button type="button" class="entry-detail-edit" id="entryDetailEdit" aria-label="Düzenle">✏️</button>
+                        <button type="button" class="entry-detail-delete" id="entryDetailDelete" aria-label="Kelimeyi sil">🗑</button>
+                        <button type="button" class="entry-detail-close" id="entryDetailClose" aria-label="Kapat">×</button>
+                    </div>
+                </div>
+                <div class="entry-detail-arabic" id="detailArabic"></div>
+                <div class="entry-detail-turkish" id="detailTurkish"></div>
+                <div class="entry-detail-block" id="detailTypeBlock" hidden>
+                    <strong>Türü:</strong>
+                    <span id="detailType" class="entry-detail-text"></span>
+                </div>
+                <div class="entry-detail-block" id="detailVersesBlock" hidden>
+                    <strong>Kur'an'da bu kelime geçen ayetler:</strong>
+                    <p id="detailVerses" class="entry-detail-text"></p>
+                </div>
+                <div class="entry-detail-block" id="detailExampleBlock" hidden>
+                    <strong>Örnek cümle:</strong>
+                    <p id="detailExample" class="entry-detail-text"></p>
+                </div>
+            </div>
+            <div id="resultContent">
+                <p class="placeholder">Aramak için yukarıdaki kutuya yazın veya yeni kelime ekleyin.</p>
+            </div>
+        </div>
+
+        <div class="letter-list-section" id="letterListSection">
+            <h2>Harf Harf Kelime Listesi</h2>
+            <p class="letter-list-hint">Arapça kelimenin ilk harfine göre listedir.</p>
+            <div class="letter-buttons" id="letterButtons"></div>
+            <div class="letter-result" id="letterResult">
+                <p class="placeholder">Yukarıdan bir harf seçin.</p>
+            </div>
+        </div>
+
+        <div class="add-section" id="addSection">
+            <h2 id="addSectionTitle">Yeni Kelime Ekle</h2>
+            <form id="addForm">
+                <div class="form-group">
+                    <label for="arabicWord">Arapça kelime</label>
+                    <div class="input-with-kbd-toggle">
+                        <div id="arabicWord" class="contenteditable-input" contenteditable="true" dir="rtl" placeholder="مثال"></div>
+                        <button type="button" class="btn-kbd-toggle" id="addSectionKbdToggle" title="Arapça klavye">⌨ Arapça klavye</button>
+                    </div>
+                    <div class="arabic-keyboard arabic-keyboard-add" id="arabicKeyboardAdd" dir="rtl" hidden>
+                        <div class="keyboard-row">
+                            <button type="button" class="key" data-char="١">١</button>
+                            <button type="button" class="key" data-char="٢">٢</button>
+                            <button type="button" class="key" data-char="٣">٣</button>
+                            <button type="button" class="key" data-char="٤">٤</button>
+                            <button type="button" class="key" data-char="٥">٥</button>
+                            <button type="button" class="key" data-char="٦">٦</button>
+                            <button type="button" class="key" data-char="٧">٧</button>
+                            <button type="button" class="key" data-char="٨">٨</button>
+                            <button type="button" class="key" data-char="٩">٩</button>
+                            <button type="button" class="key" data-char="٠">٠</button>
+                            <button type="button" class="key key-special" data-action="backspace">⌫</button>
+                        </div>
+                        <div class="keyboard-row keyboard-row-harakat">
+                            <button type="button" class="key key-harakat" data-char="َ" title="Fatha">َ</button>
+                            <button type="button" class="key key-harakat" data-char="ُ" title="Damma">ُ</button>
+                            <button type="button" class="key key-harakat" data-char="ِ" title="Kasra">ِ</button>
+                            <button type="button" class="key key-harakat" data-char="ْ" title="Sukun">ْ</button>
+                            <button type="button" class="key key-harakat" data-char="ّ" title="Şedde">ّ</button>
+                            <button type="button" class="key key-harakat" data-char="ً" title="Fathatan">ً</button>
+                            <button type="button" class="key key-harakat" data-char="ٌ" title="Dammatan">ٌ</button>
+                            <button type="button" class="key key-harakat" data-char="ٍ" title="Kasratan">ٍ</button>
+                            <button type="button" class="key key-harakat" data-char="ٓ" title="Uzatma (Maddah)">ٓ</button>
+                            <button type="button" class="key key-harakat" data-char="ـ" title="Çekme (Tatweel)">ـ</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button type="button" class="key" data-char="ض">ض</button>
+                            <button type="button" class="key" data-char="ص">ص</button>
+                            <button type="button" class="key" data-char="ث">ث</button>
+                            <button type="button" class="key" data-char="ق">ق</button>
+                            <button type="button" class="key" data-char="ف">ف</button>
+                            <button type="button" class="key" data-char="غ">غ</button>
+                            <button type="button" class="key" data-char="ع">ع</button>
+                            <button type="button" class="key" data-char="ه">ه</button>
+                            <button type="button" class="key" data-char="خ">خ</button>
+                            <button type="button" class="key" data-char="ح">ح</button>
+                            <button type="button" class="key" data-char="ج">ج</button>
+                            <button type="button" class="key" data-char="د">د</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button type="button" class="key" data-char="ش">ش</button>
+                            <button type="button" class="key" data-char="س">س</button>
+                            <button type="button" class="key" data-char="ي">ي</button>
+                            <button type="button" class="key" data-char="ب">ب</button>
+                            <button type="button" class="key" data-char="ل">ل</button>
+                            <button type="button" class="key" data-char="ا">ا</button>
+                            <button type="button" class="key" data-char="أ">أ</button>
+                            <button type="button" class="key" data-char="ت">ت</button>
+                            <button type="button" class="key" data-char="ن">ن</button>
+                            <button type="button" class="key" data-char="م">م</button>
+                            <button type="button" class="key" data-char="ك">ك</button>
+                            <button type="button" class="key" data-char="ط">ط</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button type="button" class="key" data-char="ئ">ئ</button>
+                            <button type="button" class="key" data-char="ء">ء</button>
+                            <button type="button" class="key" data-char="ؤ">ؤ</button>
+                            <button type="button" class="key" data-char="ر">ر</button>
+                            <button type="button" class="key" data-char="ى">ى</button>
+                            <button type="button" class="key" data-char="ة">ة</button>
+                            <button type="button" class="key" data-char="و">و</button>
+                            <button type="button" class="key" data-char="ز">ز</button>
+                            <button type="button" class="key" data-char="ظ">ظ</button>
+                            <button type="button" class="key" data-char="ذ">ذ</button>
+                            <button type="button" class="key key-color-toggle" data-action="toggle-colors" title="Renk seç">🎨</button>
+                            <button type="button" class="key key-symbols-toggle" data-action="toggle-symbols" title="Sayılar ve semboller">123&#</button>
+                            <button type="button" class="key" data-char=" ">␣</button>
+                        </div>
+                        <div class="keyboard-color-panel" hidden>
+                            <span class="keyboard-color-label">Renk:</span>
+                            <button type="button" class="color-swatch" data-color="#c62828" data-light="#ef5350" title="Kırmızı"></button>
+                            <button type="button" class="color-swatch" data-color="#2d5a27" data-light="#4a7c43" title="Yeşil"></button>
+                            <button type="button" class="color-swatch" data-color="#1565c0" data-light="#42a5f5" title="Mavi"></button>
+                            <button type="button" class="color-swatch" data-color="#212121" data-light="#424242" title="Siyah"></button>
+                            <button type="button" class="color-swatch" data-color="#e65100" data-light="#ff9800" title="Turuncu"></button>
+                            <button type="button" class="color-swatch" data-color="#7b1fa2" data-light="#ab47bc" title="Mor"></button>
+                            <button type="button" class="color-swatch" data-color="#0d47a1" data-light="#1976d2" title="Lacivert"></button>
+                        </div>
+                        <div class="keyboard-symbols-panel" hidden>
+                            <div class="keyboard-row">
+                                <button type="button" class="key key-sym" data-char="1">1</button>
+                                <button type="button" class="key key-sym" data-char="2">2</button>
+                                <button type="button" class="key key-sym" data-char="3">3</button>
+                                <button type="button" class="key key-sym" data-char="4">4</button>
+                                <button type="button" class="key key-sym" data-char="5">5</button>
+                                <button type="button" class="key key-sym" data-char="6">6</button>
+                                <button type="button" class="key key-sym" data-char="7">7</button>
+                                <button type="button" class="key key-sym" data-char="8">8</button>
+                                <button type="button" class="key key-sym" data-char="9">9</button>
+                                <button type="button" class="key key-sym" data-char="0">0</button>
+                            </div>
+                            <div class="keyboard-row">
+                                <button type="button" class="key key-sym" data-char=".">.</button>
+                                <button type="button" class="key key-sym" data-char=",">,</button>
+                                <button type="button" class="key key-sym" data-char=";">;</button>
+                                <button type="button" class="key key-sym" data-char=":">:</button>
+                                <button type="button" class="key key-sym" data-char="!">!</button>
+                                <button type="button" class="key key-sym" data-char="?">?</button>
+                                <button type="button" class="key key-sym" data-char='"'>"</button>
+                                <button type="button" class="key key-sym" data-char="'">'</button>
+                                <button type="button" class="key key-sym" data-char="(">(</button>
+                                <button type="button" class="key key-sym" data-char=")">)</button>
+                                <button type="button" class="key key-sym" data-char="-">-</button>
+                                <button type="button" class="key key-sym" data-char="_">_</button>
+                            </div>
+                            <div class="keyboard-row">
+                                <button type="button" class="key key-sym" data-char="<">&lt;</button>
+                                <button type="button" class="key key-sym" data-char=">">&gt;</button>
+                                <button type="button" class="key key-sym" data-char="%">%</button>
+                                <button type="button" class="key key-sym" data-char="&">&amp;</button>
+                                <button type="button" class="key key-sym" data-char="∞">∞</button>
+                                <button type="button" class="key key-sym" data-char="+">+</button>
+                                <button type="button" class="key key-sym" data-char="−">−</button>
+                                <button type="button" class="key key-sym" data-char="×">×</button>
+                                <button type="button" class="key key-sym" data-char="÷">÷</button>
+                                <button type="button" class="key key-sym" data-char="=">=</button>
+                                <button type="button" class="key key-sym" data-char="±">±</button>
+                            </div>
+                            <div class="keyboard-row">
+                                <button type="button" class="key key-sym" data-char="[">[</button>
+                                <button type="button" class="key key-sym" data-char="]">]</button>
+                                <button type="button" class="key key-sym" data-char="{">{</button>
+                                <button type="button" class="key key-sym" data-char="}">}</button>
+                                <button type="button" class="key key-sym" data-char="@">@</button>
+                                <button type="button" class="key key-sym" data-char="#">#</button>
+                                <button type="button" class="key key-sym" data-char="$">$</button>
+                                <button type="button" class="key key-sym" data-char="*">*</button>
+                                <button type="button" class="key key-sym" data-char='\'>\</button>
+                                <button type="button" class="key key-sym" data-char="/">/</button>
+                                <button type="button" class="key key-symbols-close" data-action="toggle-symbols">✕ Kapat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="turkishWord">Türkçe karşılık</label>
+                    <input type="text" id="turkishWord" required placeholder="Örnek">
+                </div>
+                <div class="form-group">
+                    <label for="wordType">Kelime Türü</label>
+                    <select id="wordType" class="form-control" dir="ltr">
+                        <option value="">Belirtilmemiş</option>
+                        <option value="İsim (İsm)">İsim (İsm)</option>
+                        <option value="Fiil (Fi'l)">Fiil (Fi'l)</option>
+                        <option value="Harf (Harf)">Harf (Harf)</option>
+                        <option value="Sıfat">Sıfat</option>
+                        <option value="Zamir">Zamir</option>
+                        <option value="Zarf">Zarf</option>
+                        <option value="Edat/Bağlaç">Edat/Bağlaç</option>
+                        <option value="Kalıp İfade">Kalıp İfade</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quranVerses">Kur'an'da bu kelime geçen ayetler.</label>
+                    <textarea id="quranVerses" rows="3" placeholder="Örn: Bakara 2/255, Âl-i İmrân 3/26..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="exampleSentence">Örnek cümle (isteğe bağlı)</label>
+                    <input type="text" id="exampleSentence" placeholder="Örnek: Bu bir kitaptır." dir="rtl">
+                </div>
+                <div class="add-form-actions">
+                <button type="submit" class="btn-add" id="addFormSubmitBtn">Ekle</button>
+                <button type="button" class="btn-cancel-edit" id="addFormCancelEdit" hidden>İptal</button>
+            </div>
+            </form>
+        </div>
+
+        <footer>
+            <p>Eklediğiniz kelimeler tarayıcınızda saklanır.</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
